@@ -1,5 +1,5 @@
 import unittest
-from src.math_helpers import factorial
+from src.math_helpers import factorial, divide
 
 class TestMathHelpers(unittest.TestCase):
     def test_factorial_normal(self):
@@ -21,6 +21,14 @@ class TestMathHelpers(unittest.TestCase):
             factorial(3.5)
         with self.assertRaises(TypeError):
             factorial("5")
+
+    def test_divide_normal(self):
+        self.assertEqual(divide(10, 2), 5.0)
+        self.assertEqual(divide(-4, 2), -2.0)
+
+    def test_divide_zero_division(self):
+        # TODO: implement zero-division handling
+        self.assertEqual(divide(1, 0), None)
 
 if __name__ == '__main__':
     unittest.main()

@@ -10,3 +10,6 @@ def factorial(n: int) -> int:
     for i in range(2, n + 1):
         result *= i
     return result
+
+def divide(a, b):
+    return a / b
